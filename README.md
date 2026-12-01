@@ -15,7 +15,7 @@ The repository brings together VIX-based index-exposure experiments, a market-se
 
 | Component | Start here |
 | --- | --- |
-| SPY/VIX experiment | [Reviewed notebook](VIX_for_Index_Strengthen/VIX%20strategy%20on%20SPY_Index%20enhancement.ipynb) · [Extracted calculation script](VIX_for_Index_Strengthen/spy_experiment.py) |
+| SPY/VIX experiment | [Reviewed notebook](VIX_for_Index_Strengthen/Historical_Version/VIX%20strategy%20on%20SPY_Index%20enhancement.ipynb) · [Extracted calculation script](VIX_for_Index_Strengthen/Historical_Version/spy_experiment.py) |
 | Other index experiments | [Research idea](VIX_for_Index_Strengthen/My_Ideas.md) · [QQQ and DIA notebooks](VIX_for_Index_Strengthen/) |
 | Market sentiment | [Overview](Market_Sentiment_Monitor/Readme.md) · [Notebook](Market_Sentiment_Monitor/Market%20Sentiment%20monitor.ipynb) |
 | Portfolio record | [Dated report folder](Chen%27s%20Portfolio%20Performance/) |
@@ -51,7 +51,7 @@ This is an installation recipe, not a tested version lock. Other notebooks may r
 
 ## Usage
 
-Open the reviewed SPY notebook with its kernel working directory set to `VIX_for_Index_Strengthen`, then run its cell. Alternatively run `python VIX_for_Index_Strengthen/spy_experiment.py` from the repository root.
+Open the reviewed SPY notebook with its kernel working directory set to `VIX_for_Index_Strengthen/Historical_Version`, then run its cell. Alternatively run `python VIX_for_Index_Strengthen/Historical_Version/spy_experiment.py` from the repository root.
 
 Record source-data retrieval dates, package versions, observation dates, and failures. Before interpreting output, establish when the signal is observable and how a trade could actually be executed.
 
