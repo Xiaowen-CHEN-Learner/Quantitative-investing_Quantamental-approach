@@ -1,5 +1,10 @@
 name: Refresh market extremes data
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'market-extremes-dashboard/**'
+      - '.github/workflows/market-extremes.yml'
   workflow_dispatch:
   schedule:
     - cron: "30 23 * * 1-5"
