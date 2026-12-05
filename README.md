@@ -2,7 +2,7 @@
 
 I came to investing through accounting, audit and FP&A. I used to think a high VIX was a good reason to buy. When I tried that idea against different periods, the answer depended on the dates I chose. The SPY notebook below shows the rule I tested, down to the daily exposure.
 
-## Where to start
+## Research map
 
 | Component | Start here |
 | --- | --- |
@@ -11,7 +11,7 @@ I came to investing through accounting, audit and FP&A. I used to think a high V
 | Market sentiment | [Overview](Market_Sentiment_Monitor/Readme.md) · [Notebook](Market_Sentiment_Monitor/Market%20Sentiment%20monitor.ipynb) |
 | Portfolio record | [Dated report folder](Chen%27s%20Portfolio%20Performance/) |
 
-The [Market Extremes dashboard](market-extremes-dashboard/) compares ETF returns with their benchmarks over 1, 3, 5, 10 and 20 years. Regional funds use VT. Sector, style and size funds use SPY. Select a fund to see how often it has led or lagged its benchmark by as much as it does in the latest observation.
+The Market Extremes dashboard compares ETF returns with their benchmarks over 1, 3, 5, 10 and 20 years. Regional funds use VT. Sector, style and size funds use SPY. Select a fund to see how often it has led or lagged its benchmark by as much as it does in the latest observation. [Open the dashboard files and local setup instructions](market-extremes-dashboard/).
 
 ## What the SPY test does
 

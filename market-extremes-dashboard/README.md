@@ -45,7 +45,9 @@ Open `http://localhost:8000/market-extremes-dashboard/` to view the site. Open `
 
 ## Publish on GitHub Pages
 
-Select GitHub Actions as the deployment source in repository Settings under Pages. The refresh workflow packages `market-extremes-dashboard/` and deploys it to the repository's root Pages URL after a successful run.
+The [December 5, 2026 run](https://github.com/Xiaowen-CHEN-Learner/Quantitative-investing_Quantamental-approach/actions/runs/47544695472) refreshed the data, but GitHub could not find a Pages site to publish. Use the local setup above to open the dashboard.
+
+To publish, select GitHub Actions as the deployment source in repository Settings under Pages. The refresh workflow packages `market-extremes-dashboard/` and deploys it to the repository's root Pages URL after a successful run.
 
 `https://xiaowen-chen-learner.github.io/Quantitative-investing_Quantamental-approach/`
 
