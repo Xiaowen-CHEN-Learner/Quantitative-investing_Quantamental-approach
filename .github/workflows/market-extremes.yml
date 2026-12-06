@@ -9,17 +9,14 @@ on:
   schedule:
     - cron: "30 23 * * 1-5"
 
-permissions:
-  contents: write
-  pages: write
-  id-token: write
-
 concurrency:
   group: market-extremes-refresh
   cancel-in-progress: false
 
 jobs:
   refresh:
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -43,14 +40,21 @@ jobs:
             git commit -m "data: refresh market extremes snapshot"
             git push
           fi
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: market-extremes-dashboard
+
+  deploy:
+    needs: refresh
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-        with:
-          artifact_name: github-pages

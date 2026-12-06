@@ -43,14 +43,10 @@ python -m http.server 8000
 
 Open `http://localhost:8000/market-extremes-dashboard/` to view the site. Open `Actions → Refresh market extremes data → Run workflow` to refresh in GitHub.
 
-## Publish on GitHub Pages
+## Published dashboard
 
-The [December 5, 2026 run](https://github.com/Xiaowen-CHEN-Learner/Quantitative-investing_Quantamental-approach/actions/runs/47544695472) refreshed the data, but GitHub could not find a Pages site to publish. Use the local setup above to open the dashboard.
+[Open the Market Extremes dashboard](https://xiaowen-chen-learner.github.io/Quantitative-investing_Quantamental-approach/).
 
-To publish, select GitHub Actions as the deployment source in repository Settings under Pages. The refresh workflow packages `market-extremes-dashboard/` and deploys it to the repository's root Pages URL after a successful run.
-
-`https://xiaowen-chen-learner.github.io/Quantitative-investing_Quantamental-approach/`
-
-The source and data stay in `market-extremes-dashboard/`. Check the Pages configuration first if this repository already hosts another site.
+The refresh job saves the latest snapshot to `main` and uploads the dashboard files. The deploy job publishes that snapshot through the `github-pages` environment. To check either job, open [the refresh workflow](https://github.com/Xiaowen-CHEN-Learner/Quantitative-investing_Quantamental-approach/actions/workflows/market-extremes.yml).
 
 For educational use. This dashboard is not financial advice.
