@@ -15,15 +15,12 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  publish:
+  package:
     runs-on: ubuntu-latest
+    outputs:
+      artifact: ${{ steps.artifact-name.outputs.name }}
     permissions:
       contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -32,10 +29,27 @@ jobs:
         run: |
           mkdir -p _site
           cp market-extremes-dashboard/{index.html,app.js,data.json} _site/
+      - name: Name this artifact
+        id: artifact-name
+        run: echo "name=market-extremes-${{ github.run_id }}-${{ github.run_attempt }}" >> "$GITHUB_OUTPUT"
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:
           path: _site
+          name: ${{ steps.artifact-name.outputs.name }}
+
+  deploy:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ needs.package.outputs.artifact }}
