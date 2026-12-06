@@ -1,6 +1,6 @@
 # Market Extremes dashboard
 
-Pick a fund and a horizon. If a regional ETF has trailed VT over three years, the dashboard shows the size of the gap and how it ranks against earlier three-year gaps for that pair. The separate `Market_Sentiment_Monitor` notebook covers stock and portfolio sentiment.
+The dashboard reads a saved historical snapshot from `data.json`. Pick a fund and a horizon. If a regional ETF has trailed VT over three years, the dashboard shows the size of the gap and how it ranks against earlier three-year gaps for that pair. The separate `Market_Sentiment_Monitor` notebook covers stock and portfolio sentiment.
 
 ## What you can compare
 
@@ -29,24 +29,22 @@ VIX uses a different comparison. Its percentile ranks the latest daily closing l
 
 ## Prices and coverage
 
-Yahoo Finance supplies the prices through `yfinance`. Adjusted ETF closes approximate total returns and can differ from fund NAV or a dividend-reinvestment index. The weekday refresh records a UTC timestamp. Prices can arrive late or change after publication.
+Yahoo Finance supplies the prices through `yfinance`. Adjusted ETF closes approximate total returns and can differ from fund NAV or a dividend-reinvestment index. The header shows when the snapshot was saved in UTC. ETF chart labels identify the observation month, which can include a partial final month. The VIX card shows the date of the closing observation.
 
 Both funds need usable prices across the full horizon and enough overlapping windows to rank. VT launched in 2008, so its regional comparisons need more time to build a 20-year history. Missing prices stay missing. Fund inception, survivorship, tracking error, currency exposure and changes in sector definitions also affect comparisons.
 
-## Run locally or refresh
+## View the saved snapshot locally
 
 ```bash
-python -m pip install -r market-extremes-dashboard/requirements.txt
-python market-extremes-dashboard/build_data.py
 python -m http.server 8000
 ```
 
-Open `http://localhost:8000/market-extremes-dashboard/` to view the site. Open `Actions → Refresh market extremes data → Run workflow` to refresh in GitHub.
+Run the command from the repository root, then open `http://localhost:8000/market-extremes-dashboard/`. The filters and rankings use the bundled data. The optional `build_data.py` script and its `requirements.txt` are available for manually preparing a replacement snapshot.
 
 ## Published dashboard
 
 [Open the Market Extremes dashboard](https://xiaowen-chen-learner.github.io/Quantitative-investing_Quantamental-approach/).
 
-The refresh job saves the latest snapshot to `main` and uploads the dashboard files. The deploy job publishes that snapshot through the `github-pages` environment. To check either job, open [the refresh workflow](https://github.com/Xiaowen-CHEN-Learner/Quantitative-investing_Quantamental-approach/actions/workflows/market-extremes.yml).
+When the site files or publishing workflow change on `main`, GitHub Pages publishes the committed HTML, JavaScript and JSON. You can also publish the same files manually from [the publishing workflow](https://github.com/Xiaowen-CHEN-Learner/Quantitative-investing_Quantamental-approach/actions/workflows/market-extremes.yml).
 
 For educational use. This dashboard is not financial advice.

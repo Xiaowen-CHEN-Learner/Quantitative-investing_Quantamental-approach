@@ -35,15 +35,31 @@ function render(){buildControls();if(!DATA)return;const all=getRows(),rows=sorte
 }
 function fillTable(rows){const q=$("search").value.trim().toLowerCase(),list=rows.filter(x=>(x.ticker+" "+x.name+" "+x.category+" "+x.benchmark).toLowerCase().includes(q));$("table").replaceChildren();if(!list.length){const tr=document.createElement("tr");tr.innerHTML='<td colspan="6" class="empty">No supported assets for this selection. Try a shorter lookback or a different filter.</td>';$("table").append(tr);return;}
  for(const x of list){const s=x.stats,tr=document.createElement("tr");tr.innerHTML='<td></td><td></td><td></td><td></td><td></td><td></td>';const t=tr.children;t[0].textContent=x.ticker+" · "+x.name;t[1].textContent=x.benchmark;t[2].textContent=pct(s.active);t[2].className=s.active>=0?"positive":"negative";t[3].textContent=num(s.percentile,0)+"th";t[3].className=s.percentile>=90?"positive":s.percentile<=10?"negative":"";t[4].textContent=pct(s.assetReturn);t[5].textContent=s.samples;tr.addEventListener("click",()=>{focus=x.ticker;renderChart(getRows());window.scrollTo({top:380,behavior:"smooth"})});tr.style.cursor="pointer";$("table").append(tr)}}
-function renderChart(items){const x=items.find(x=>x.ticker===focus)||items[0];const svg=$("chart");svg.replaceChildren();if(!x){$("chart-title").textContent="No historical observations";return;}const r=x.stats.rows,w=720,h=330,left=54,right=18,top=20,bottom=40,low=Math.min(0,...r.map(p=>p.active)),high=Math.max(0,...r.map(p=>p.active));let range=high-low;if(range<1)range=1;const yVal=v=>top+(high-v)/range*(h-top-bottom),xVal=i=>left+i/Math.max(1,r.length-1)*(w-left-right);
+function renderChart(items){const x=items.find(x=>x.ticker===focus)||items[0];const svg=$("chart");svg.replaceChildren();if(!x){$("chart-title").textContent="No historical observations";$("chart-subtitle").textContent="";$("chart-hover").textContent="";return;}const r=x.stats.rows,w=720,h=330,left=54,right=18,top=20,bottom=40,low=Math.min(0,...r.map(p=>p.active)),high=Math.max(0,...r.map(p=>p.active));let range=high-low;if(range<1)range=1;const yVal=v=>top+(high-v)/range*(h-top-bottom),xVal=i=>left+i/Math.max(1,r.length-1)*(w-left-right);
  const add=(tag,attrs,text)=>{let el=document.createElementNS("http://www.w3.org/2000/svg",tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,String(v)));if(text!=null)el.textContent=text;svg.appendChild(el);return el};
  for(let i=0;i<=4;i++){const val=low+(high-low)*i/4,y=yVal(val);add("line",{x1:left,y1:y,x2:w-right,y2:y,stroke:"#314057","stroke-dasharray":"3 5"});add("text",{x:left-10,y:y+4,fill:"#92a4bb","font-size":12,"text-anchor":"end"},val.toFixed(0)+"%")}
  add("line",{x1:left,y1:yVal(0),x2:w-right,y2:yVal(0),stroke:"#80adf0","stroke-width":1.5});
  for(let i=0;i<5;i++){const k=Math.round(i*(r.length-1)/4);add("text",{x:xVal(k),y:h-12,fill:"#92a4bb","font-size":12,"text-anchor":i===0?"start":i===4?"end":"middle"},r[k].date.slice(0,7))}
  const points=r.map((p,i)=>xVal(i)+","+yVal(p.active)).join(" ");add("polyline",{points,fill:"none",stroke:"#65e0b6","stroke-width":3,"stroke-linecap":"round","stroke-linejoin":"round"});
  const cursor=add("circle",{cx:xVal(r.length-1),cy:yVal(r[r.length-1].active),r:5,fill:"#65e0b6",stroke:"#12202d","stroke-width":2});
- add("rect",{x:left,y:top,width:w-left-right,height:h-top-bottom,fill:"transparent",tabindex:0}).addEventListener("mousemove",e=>{const box=svg.getBoundingClientRect(),px=(e.clientX-box.left)/box.width*w,k=Math.max(0,Math.min(r.length-1,Math.round((px-left)/(w-left-right)*(r.length-1))));cursor.setAttribute("cx",xVal(k));cursor.setAttribute("cy",yVal(r[k].active));$("chart-hover").textContent=r[k].date+" · "+x.ticker+" "+pct(r[k].active)+" vs "+x.benchmark+" · asset return "+pct(r[k].assetReturn)});
- const last=r[r.length-1];$("chart-title").textContent=x.name+" ("+x.ticker+")";$("chart-subtitle").textContent=windowYears+"Y trailing active return vs "+x.benchmark+" · latest "+pct(last.active)+" · "+num(x.stats.percentile,0)+"th percentile";$("chart-hover").textContent="Latest: "+last.date+" · "+pct(last.active)+" relative to "+x.benchmark;
+ add("rect",{x:left,y:top,width:w-left-right,height:h-top-bottom,fill:"transparent",tabindex:0}).addEventListener("mousemove",e=>{const box=svg.getBoundingClientRect(),px=(e.clientX-box.left)/box.width*w,k=Math.max(0,Math.min(r.length-1,Math.round((px-left)/(w-left-right)*(r.length-1))));cursor.setAttribute("cx",xVal(k));cursor.setAttribute("cy",yVal(r[k].active));$("chart-hover").textContent=r[k].date.slice(0,7)+" · "+x.ticker+" "+pct(r[k].active)+" vs "+x.benchmark+" · asset return "+pct(r[k].assetReturn)});
+ const last=r[r.length-1];$("chart-title").textContent=x.name+" ("+x.ticker+")";$("chart-subtitle").textContent=windowYears+"Y trailing active return vs "+x.benchmark+" · "+last.date.slice(0,7)+" · "+pct(last.active)+" · "+num(x.stats.percentile,0)+"th percentile";$("chart-hover").textContent=last.date.slice(0,7)+" · "+pct(last.active)+" relative to "+x.benchmark;
 }
 $("ticker").addEventListener("change",e=>{focus=e.target.value;renderChart(getRows())});$("ranking").addEventListener("change",e=>{ranking=e.target.value;render()});$("search").addEventListener("input",()=>{if(DATA)fillTable(sortedRows())});
-(async()=>{try{const res=await fetch("./data.json?cache="+Date.now(),{cache:"no-store"});if(!res.ok)throw Error("No generated data yet");DATA=await res.json();if(!DATA.prices||!DATA.assets)throw Error("Invalid data schema");$("status").textContent="Data through "+DATA.updated+" · Daily snapshot";render()}catch(err){$("status").textContent="Awaiting first data update";$("table").innerHTML='<tr><td colspan="6" class="empty">Market data is not yet available. Run the GitHub Actions “Refresh market extremes data” workflow to generate data.json. No synthetic readings are displayed.</td></tr>';$("chart-hover").textContent=err.message;buildControls();}})();
+async function loadSnapshot() {
+  try {
+    const response = await fetch("./data.json");
+    if (!response.ok) throw new Error("Snapshot request failed");
+    const snapshot = await response.json();
+    if (!snapshot.prices || !Array.isArray(snapshot.assets)) throw new Error("Invalid snapshot");
+    DATA = snapshot;
+    $("status").textContent = "Snapshot saved " + snapshot.updated;
+    render();
+  } catch {
+    $("status").textContent = "Snapshot unavailable";
+    $("table").innerHTML = '<tr><td colspan="6" class="empty">The saved market data could not be loaded.</td></tr>';
+    $("chart-hover").textContent = "";
+    buildControls();
+  }
+}
+loadSnapshot();
